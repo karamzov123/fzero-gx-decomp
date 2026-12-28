@@ -1191,9 +1191,11 @@ void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
     if ((race_select.flags & SELECT_NO_MODELS) == 0) {
         sels_disp_rob_view_1p(ctx);
         sels_disp_car_view_1p(ctx);
+#ifdef __MWERKS__
         if (is_ax_record == 0) {
             sels_disp_other_car_views(ctx);
         }
+#endif
     }
     SelS_DispPolygonBG((void *)1);
     SelS_DispSpriteBG();
@@ -1203,9 +1205,11 @@ void sels_disp_machine_config_ac(SelMachineConfig *ctx) {
     sels_disp_machine_config_title();
     if (is_ax_record != 0) {
         sels_disp_ax_course_record(24, 236);
+#ifdef __MWERKS__
     } else {
         sels_disp_other_player_names();
         sels_disp_own_player_name(ctx);
+#endif
     }
     if (race_select.screen_states->opponent_waiting != 0) {
         sels_disp_message_bar(sels_wait_messages[main_language]);
@@ -3850,6 +3854,20 @@ s32 sels_disp_button_guide_text(s32 draw, s32 x, s32 y, s32 height, const char* 
     return font_get_max_width(text);
 }
 
+#ifndef __MWERKS__
+/* From TheMrIron2/fzgx-ps3: show GX's localized button guide instead of the Japanese arcade wheel/pedal hints. */
+void sels_disp_ac_button_guide(u32 buttons, s32 alternate) {
+    u32 help = 0;
+    (void)alternate;
+    if (race_select.show_button_guide != 0) {
+        help |= buttons & 0x00800000 ? 0x08000000 : 0; /* OK */
+        help |= buttons & 0x10000000 ? 0x80000000 : 0; /* Change Color */
+        help |= buttons & 0x08000000 ? 0x00400000 : 0; /* Select Ghost */
+        help |= buttons & 0x04000000 ? 0x10000000 : 0; /* Delete */
+    }
+    sels_disp_button_guide(help);
+}
+#else
 void sels_disp_ac_button_guide(u32 buttons, s32 alternate) {
     FontDrawPacket packet;
     const char *label;
@@ -3902,6 +3920,7 @@ void sels_disp_ac_button_guide(u32 buttons, s32 alternate) {
         } while (pass <= 1);
     }
 }
+#endif
 
 static const GXColor sels_ac_control_icon_first_half_dark_color = {0x00, 0x00, 0x00, 0x00};
 
@@ -4683,7 +4702,13 @@ void sels_disp_ac_card_icons(void) {
     packet.x = 587.0f;
     packet.y = 389.0f;
     packet.z = 60.0f;
-    if (memcard_is_card_inserted(1) == 0) {
+    if (memcard_is_card_inserted(
+#ifndef __MWERKS__
+            0
+#else
+            1
+#endif
+        ) == 0) {
         value = sels_ac_card_absent_color;
         packet.color = value;
     }
@@ -4691,7 +4716,13 @@ void sels_disp_ac_card_icons(void) {
     packet.image = BMP_SELAC_ICON_MCARD;
     packet.flags = SPRITE_CENTER;
     SprToBuf(&packet);
-    if (memcard_is_card_inserted(1) != 0) {
+    if (memcard_is_card_inserted(
+#ifndef __MWERKS__
+            0
+#else
+            1
+#endif
+        ) != 0) {
         packet.image = BMP_SELAC_ICON_CARD_S;
         packet.color = sels_ac_card_present_color;
         packet.alpha = 0.65f;
@@ -4720,7 +4751,13 @@ void sels_disp_ac_card_lights(void) {
     packet.alpha = 0.3f;
     SprToBuf(&packet);
 
-    if (memcard_is_card_inserted(1)) {
+    if (memcard_is_card_inserted(
+#ifndef __MWERKS__
+            0
+#else
+            1
+#endif
+        )) {
         packet = sprite_default_packet;
         packet.image = BMP_SELAC_ICON_LIGHT;
         packet.x = 578.0f;

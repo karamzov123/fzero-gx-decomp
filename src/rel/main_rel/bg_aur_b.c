@@ -239,6 +239,12 @@ void car_map_init_sel(s16 *ids, s16 id_count, CarMapCell *table, s16 rows, s16 c
             table[row * cols + col].flags |= CELL_LOCKED;
             continue;
         }
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: F-Zero AX has its 14 arcade machines available from the start regardless of GX unlocks. */
+        if (race_select.flags & SELECT_AX) {
+            continue;
+        }
+#endif
         if (!car_is_owned(table[row * cols + col].id)) {
             table[row * cols + col].flags |= CELL_UNAVAILABLE;
         }

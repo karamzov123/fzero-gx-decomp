@@ -1271,10 +1271,48 @@ void result_practice_main(void) {
 void result_practice_exit(void) {
 }
 
+#ifndef __MWERKS__
+/* From TheMrIron2/fzgx-ps3: after an F-Zero AX race with a GX save in slot A, unlock the raced AX course, machine, or custom parts in GX's shop. */
+extern u32 parts_get_flags(s16 index);
+static void arcade_rewards(void) {
+    TicketMessage *box = &game_prize_message;
+    s16 player = race_select.port;
+    s16 car = race_select.players[player].car;
+    MachineRecord *own = &game_get_machine_records_ptr()[player];
+    s64 serial;
+    s16 i;
+
+    if (game_race_state.mode != RACE_MODE_NO_RECORD || !(race_select.flags & SELECT_AX) ||
+        memcard_get_game_card_serial(&serial) != 1) {
+        return;
+    }
+    for (i = 0; i < 6; i++) {
+        if (sels_get_cup_course(6, i) == game_race_state.course_id && game_progress_is_course_in_shop((u8)i) == 0) {
+            box->arcade_courses[box->arcade_count++] = (u8)i;
+        }
+    }
+    if (car >= 0 && car < 41) {
+        if ((car_get_kind_flags(car) & 0x10000000) && !game_progress_is_car_owned_or_in_shop(car)) {
+            box->cars[box->car_count++] = (u8)car;
+        }
+    } else if ((own->flags & (MACHINE_IN_USE | MACHINE_FROM_PARTS)) == (MACHINE_IN_USE | MACHINE_FROM_PARTS)) {
+        for (i = 0; i < 3; i++) {
+            if ((parts_get_flags(own->parts[i].id) & 0x80000000) && !game_progress_is_part_in_shop(own->parts[i].id)) {
+                box->parts[box->part_count++] = own->parts[i].id;
+            }
+        }
+    }
+    game_start_prize_message_in_game();
+}
+#endif
+
 void result_to_menu_init(void) {
     if (game_race_state.mode == RACE_MODE_TIME_ATTACK) {
         game_start_prize_message_in_game();
     }
+#ifndef __MWERKS__
+    arcade_rewards();
+#endif
     memcard_init_game_save();
 }
 

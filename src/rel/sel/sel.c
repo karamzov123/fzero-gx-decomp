@@ -627,6 +627,12 @@ void _prolog(void) {
     game_clear_machine_records();
     mem_util_set(&race_select.slide_flags, 0, 0xC);
     sel_is_slot_a_garage_loaded = sel_garage_loaded_flags[0] = 0;
+#ifndef __MWERKS__
+    {
+        extern u32 sel_memcard_load_flags;
+        sel_memcard_load_flags = 0;
+    }
+#endif
 }
 
 /* No input is taken while the screens slide or the picture fades. */
@@ -646,6 +652,12 @@ void sel_main(void) {
     RaceSelectScreen *screen;
     s16 i;
 
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: in AX mode load the GX save and garage from slot A automatically. */
+    if (race_select.flags & SELECT_AX) {
+        memcard_load_calc(NULL);
+    }
+#endif
     sel_update_slide();
     sel_half_size_views[0] = 0;
     if (race_select.time_left != 0xFFFFFFFF && race_select.time_stopped == 0) {
@@ -991,6 +1003,12 @@ void sel_mode_init(void) {
     sels_set_time_limit(360);
     previous = race_select.prev_mode;
     race_select.flags &= ~SELECT_RECORDS;
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: AX leaves modes 9 and 10 which GX's main menu does not show. */
+    if (previous > 8 && !(race_select.flags & SELECT_AX)) {
+        previous = -1;
+    }
+#endif
     if (previous != -1) {
         race_select.screen_states[mode_current_submode - SMD_SEL_MODE].cursors[0].value = previous;
     }
@@ -1721,7 +1739,12 @@ void sel_machine_init(void) {
     if (!(select->flags & SELECT_NO_MODELS) && mode_prev_submode != SMD_SEL_CUST_LOAD) {
         sel_load_vehicle_archive(sel_car_models);
     }
-    if (mode_prev_submode != SMD_SEL_CUST_LOAD && mode_prev_submode != SMD_SEL_MACHINE) {
+    if (mode_prev_submode != SMD_SEL_CUST_LOAD && mode_prev_submode != SMD_SEL_MACHINE
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: keep garage machines loaded before this screen in AX mode. */
+        && !((select->flags & SELECT_AX) && sel_garage_loaded_flags[0])
+#endif
+    ) {
         for (j = 0; j < 4; j++) {
             mem_util_set(&game_get_machine_records_ptr()[j], 0, sizeof(MachineRecord));
             sels_clear_player_state(&race_select.screen_states[mode_current_submode - SMD_SEL_MODE].player_states[j]);
@@ -2517,6 +2540,10 @@ void sel_config_init(void) {
         index = gs->port;
         if (gs->players[index].car == CAR_AX_PARTS || gs->players[index].car < CAR_GARAGE) {
             shift = rand15() & 3;
+#ifndef __MWERKS__
+            /* From TheMrIron2/fzgx-ps3: start AX machines in their own default colour (L/R changes it). */
+            shift = 0;
+#endif
             race_select.players[index].color_bit = 1 << shift;
             sels_set_default_part_colors(car_get_own_player_index(), shift);
         }
@@ -2524,6 +2551,11 @@ void sel_config_init(void) {
     if (!(gs->flags & SELECT_FOR_STORY)) {
         mem_util_copy(records, memcard_race_settings->players, sizeof(records));
         for (i = 0; i < 4; i++) {
+#ifndef __MWERKS__
+            if (gs->flags & SELECT_AX) {
+                break;
+            }
+#endif
             if (race_select.players[i].car == records[i].car) {
                 race_select.players[i].color_bit = records[i].color_bit;
             }
@@ -3840,11 +3872,13 @@ void sel_card_all_init(void) {
     sels_set_time_limit(900);
     race_select.screen_states->confirmed = 0;
     race_select.screen_states->alt_next_screen = 0;
+#ifdef __MWERKS__
     if (memcard_enabled != 0) {
         memcard_forget_game_card();
         event_set_manager(sel_main_event_manager);
         sel_memcard_load_event = event_set("memcard_load_calc", memcard_load_calc, &sel_card_load_calc_arg, 8);
     }
+#endif
     sound_bgm_play_new(sound_streams->bgm, 3);
     race_select.screen_states->sound_delay = 0x4F;
 }
@@ -5236,6 +5270,56 @@ u8 sel_is_game_data_load_started(void) {
     return sel_game_data_load_started;
 }
 
+#ifndef __MWERKS__
+/* From TheMrIron2/fzgx-ps3: load the GX save (if not loaded) and garage machines from slot A for F-Zero AX. */
+void memcard_load_calc(void *context) {
+    MemcardRequest request;
+    s64 serial;
+    (void)context;
+
+    if (memcard_get_busy_slots() != 0 || memcard_enabled == 0 || memcard_is_card_inserted(0) == 0 ||
+        memcard_get_probe_result(0) != 0) {
+        return;
+    }
+    if (sel_memcard_load_flags != 4 && (sel_stream_buffer != (void *)-1 || OSCheckHeap(__OSCurrHeap) < 0x60000)) {
+        return;
+    }
+    mem_util_set(&request, 0, sizeof(request));
+    request.flags = CARD_OVERWRITE | CARD_QUIET | CARD_NO_ERRORS;
+    switch (sel_memcard_load_flags) {
+    case 0:
+        if (memcard_get_game_card_serial(&serial) != 1) {
+            request.file_type = MEMCARD_FILE_GAME;
+            request.buffer = &memcard_game_data;
+            memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &request);
+            sel_memcard_load_flags = 1;
+            break;
+        }
+        sel_memcard_load_flags = 2;
+        break;
+    case 1:
+        if (memcard_get_result() != 0) {
+            sel_memcard_load_flags = 4; /* no save */
+            break;
+        }
+        load_game_progress_from_save();
+        sel_memcard_load_flags = 2;
+        break;
+    case 2:
+        request.file_type = MEMCARD_FILE_GARAGE;
+        request.buffer = &sel_custom_car_records[4];
+        memcard_start_request(CARD_MODE_LOAD, CARD_SLOT_AUTO, &request);
+        sel_memcard_load_flags = 3;
+        break;
+    case 3:
+        if (memcard_get_result() == 0) {
+            sel_garage_loaded_flags[0] = 1;
+        }
+        sel_memcard_load_flags = 4;
+        break;
+    }
+}
+#else
 void memcard_load_calc(void *context) {
     MemcardRequest request;
     if (memcard_get_busy_slots() != 0) return;
@@ -5286,6 +5370,7 @@ void memcard_load_calc(void *context) {
         memcard_forget_game_card();
     }
 }
+#endif
 
 void sel_memcard_check_init(void) {
     fade_begin(SCREEN_FADE_IN, 0xf, sel_draw_event_manager);

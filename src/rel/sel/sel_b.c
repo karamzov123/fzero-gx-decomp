@@ -3906,6 +3906,12 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
         panel_x += (60 - sel_course_enlarge_timer) << 1;
         panel_x = panel_x <= 168 ? panel_x : 168;
     }
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: no fake license cards beside it, so center the panel immediately. */
+    if (select->mode == SELECT_MODE_AX_RACE) {
+        panel_x = 168;
+    }
+#endif
     if (sel_course_decide_frames != 0) {
         shade = 255.0f - (8.0f * (180 - sel_course_decide_frames));
         if (shade < 0.0f) {
@@ -4033,7 +4039,9 @@ void sel_disp_ac_course_menu(RaceSelect *select, s32 draw_model) {
     font_printf("%d", sel_ax_course_lap_counts[ax_get_course_index(sel_ac_course_id)][0]);
 
     if (select->mode == SELECT_MODE_AX_RACE) {
+#ifdef __MWERKS__
         sel_disp_ac_entries();
+#endif
     } else if (select->mode == SELECT_MODE_AX_TIME_ATTACK) {
         sel_disp_ac_ghost_choice(select->decision_step[0] != DECISION_COURSE);
         sel_disp_ac_course_record(select, 350, 146);

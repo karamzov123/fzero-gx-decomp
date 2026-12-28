@@ -322,6 +322,12 @@ void result_draw_race_mode_label(u32 unused, s32 pos_y, u32 view) {
     if (game_race_state.flags & RACE_FLAG_PRACTICE) {
         label = RACE_LABEL_PRACTICE;
     } else {
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: an F-Zero AX race is not a VS BATTLE, and there is no label graphic for it. */
+        if (game_race_state.mode == RACE_MODE_NO_RECORD && (race_select.flags & SELECT_AX) != 0) {
+            return;
+        }
+#endif
         switch (game_race_state.mode) {
         case RACE_MODE_GRAND_PRIX:
             switch (game_race_state.cup) {

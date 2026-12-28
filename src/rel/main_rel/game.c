@@ -4764,6 +4764,12 @@ void game_init(void) {
     } else {
         game_first_sub_heap_size = 0x630000;
     }
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: AX races use RACE_MODE_NO_RECORD, so pause Settings needs the full race heap size. */
+    if (race_select.flags & SELECT_AX) {
+        game_first_sub_heap_size = 0xA00000;
+    }
+#endif
     game_first_sub_heap_block =
         (uintptr_t)alloc_zeroed_from_heap(__OSCurrHeap, game_first_sub_heap_size, "game.c", VERSION_SELECT(6596, 6609, 6549));
     heap = game_race_sub_heap =
@@ -5529,7 +5535,12 @@ void game_customize_init(void) {
         car = car_get_port_data((s8)i);
         sels_clear_player_state(&game_customize_machine_config.player_states[i]);
         if (car != NULL) {
+#ifndef __MWERKS__
+            /* From TheMrIron2/fzgx-ps3: AX does not write GX records, so keep the racing colour. */
+            if (car->kind == records[i].car && mode_current != MD_STORY && !(race_select.flags & SELECT_AX)) {
+#else
             if (car->kind == records[i].car && mode_current != MD_STORY) {
+#endif
                 race_select.players[i].color_bit = records[i].color_bit;
             } else {
                 race_select.players[i].color_bit = 1 << (car->cv % 4);

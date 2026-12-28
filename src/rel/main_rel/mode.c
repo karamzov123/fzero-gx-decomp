@@ -8,6 +8,10 @@
 #include "version.h"
 #include "game/system_cursor.h"
 #include "game/mode.h"
+#ifndef __MWERKS__
+#include "game/race_select.h"
+#include "rel/main_rel/heap.h"
+#endif
 
 /* One game mode: its retail name for error messages, and what runs while it is current. */
 typedef struct ModeTableEntry {
@@ -308,10 +312,39 @@ static inline void mode_exit_current(void) {
     }
 }
 
+#ifndef __MWERKS__
+/* From TheMrIron2/fzgx-ps3: start F-Zero AX from the title screen or main menu by setting SELECT_AX. */
+static s32 ax_mode_wanted;
+
+int mode_ax_ready(void) {
+    return mode_next == -1 && mode_next_submode == -1 && fade_is_active() == 0 &&
+           ((mode_current == MD_SEL && mode_current_submode == SMD_SEL_MODE) ||
+            (mode_current == MD_TITLE &&
+             (mode_current_submode == SMD_TITLE_MAIN || mode_current_submode == SMD_TITLE_DEMO ||
+              mode_current_submode == SMD_TITLE_LOGO) &&
+             game_data_initialized != 0 && game_first_boot == 0));
+}
+
+void mode_ax_request(int on) {
+    ax_mode_wanted = on;
+}
+
+static void mode_begin_arcade(void) {
+    if (ax_mode_wanted && mode_ax_ready()) {
+        ax_mode_wanted = 0;
+        race_select.flags = SELECT_AX;
+        mode_next = MD_SEL;
+    }
+}
+#endif
+
 void mode_update(void) {
 
     s16 x;
 
+#ifndef __MWERKS__
+    mode_begin_arcade();
+#endif
     if (mode_next != -1) {
         mode_exit_current();
         x = mode_next;

@@ -269,11 +269,20 @@ void sels_select_car_color(s16 idx, RaceSelect *select, PlayerWait *slots)
                 sel = i;
             }
         }
-        if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_LEFT)) {
+        if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_LEFT)
+#ifndef __MWERKS__
+            /* From TheMrIron2/fzgx-ps3: L and R change machine colour in AX as in GX. */
+            || PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_L)
+#endif
+        ) {
             t = sel + 1;
             sel = WRAP(t, 0, 3);
             sound_se_play(SE_MENU_MOVE);
-        } else if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_RIGHT)) {
+        } else if (PAD_BIT(pad_buttons[idx].pressed.analog, PAD_CSTICK_RIGHT)
+#ifndef __MWERKS__
+            || PAD_BIT(pad_buttons[idx].repeat.analog, PAD_TRIGGER_R)
+#endif
+        ) {
             t = sel - 1;
             sel = WRAP(t, 0, 3);
             sound_se_play(SE_MENU_MOVE);
@@ -1133,6 +1142,18 @@ void sels_find_cup_course(s16 value, s16 *cup, s16 *index)
 
     *cup = -1;
     *index = -1;
+#ifndef __MWERKS__
+    /* From TheMrIron2/fzgx-ps3: in AX mode look up row 6 (the AX row) first so voices, icons, difficulty and records match AX's order. */
+    if (race_select.flags & SELECT_AX) {
+        for (j = 0; j < 6; j++) {
+            if (value == table[6][j]) {
+                *cup = 6;
+                *index = j;
+                return;
+            }
+        }
+    }
+#endif
     for (i = 0; i < 11; i++) {
         for (j = 0; j < 6; j++) {
             if (value == table[i][j]) {
