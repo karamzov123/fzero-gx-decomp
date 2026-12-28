@@ -5535,12 +5535,12 @@ void game_customize_init(void) {
         car = car_get_port_data((s8)i);
         sels_clear_player_state(&game_customize_machine_config.player_states[i]);
         if (car != NULL) {
+            if (car->kind == records[i].car && mode_current != MD_STORY
 #ifndef __MWERKS__
-            /* From TheMrIron2/fzgx-ps3: AX does not write GX records, so keep the racing colour. */
-            if (car->kind == records[i].car && mode_current != MD_STORY && !(race_select.flags & SELECT_AX)) {
-#else
-            if (car->kind == records[i].car && mode_current != MD_STORY) {
+                /* From TheMrIron2/fzgx-ps3: AX does not write GX records, so keep the racing colour. */
+                && !(race_select.flags & SELECT_AX)
 #endif
+            ) {
                 race_select.players[i].color_bit = records[i].color_bit;
             } else {
                 race_select.players[i].color_bit = 1 << (car->cv % 4);
