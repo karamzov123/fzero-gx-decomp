@@ -707,6 +707,11 @@ s32 disc_read_sync(DVDFileInfo *fileInfo, void *buffer, s32 length, s32 offset) 
     disc_read_busy = 1;
     DVDReadAsyncPrio(fileInfo, buffer, length, offset, disc_read_done_callback, 2);
     while ((s8)disc_read_busy != 0) {
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: yield so the ADX music decoder runs during synchronous reads. */
+        extern void OSYieldThread(void);
+        OSYieldThread();
+#endif
         disc_error_check();
     }
     return fileInfo->length;

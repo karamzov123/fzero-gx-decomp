@@ -2154,6 +2154,10 @@ void font_find_glyph(const FontInfo *font, FontState *state, FontDrawPacket *pkt
 }
 #endif
 
+#ifndef __MWERKS__
+extern s32 sprite_wide_anchor_enabled;
+extern s32 sprite_wide_anchor_x;
+#endif
 void font_draw_packet(FontDrawPacket *value) {
     FontDrawPacket local = *value;
     int x_ok;
@@ -2183,6 +2187,13 @@ void font_draw_packet(FontDrawPacket *value) {
         if (font_state.skip_draw_setup == 0) {
             sprite_begin_draw();
         }
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: apply the 16:9 wide anchor to immediate system font draws too. */
+        if (sprite_wide_anchor_enabled != 0) {
+            local.flags |= SPRITE_WIDE_ANCHOR;
+            local.wide_anchor_x = (f32)sprite_wide_anchor_x;
+        }
+#endif
         TEXSprPut_Sub(&local);
         if (font_state.skip_draw_setup == 0) {
             sprite_end_draw();

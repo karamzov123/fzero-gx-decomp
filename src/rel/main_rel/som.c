@@ -507,6 +507,11 @@ u8 som_read_byte_async(LoadHandle *file, void **buffers) {
     }
 
     if (som_read_index == 0) {
+#ifndef __MWERKS__
+        /* From TheMrIron2/fzgx-ps3: yield during long LZ decompression so the ADX music decoder runs. */
+        extern void OSYieldThread(void);
+        OSYieldThread();
+#endif
         n = som_async_buffer_size;
         if (som_file_offset + som_async_buffer_size > load_get_size(file)) {
             n = OSRoundUp32B(load_get_size(file) - som_file_offset);
