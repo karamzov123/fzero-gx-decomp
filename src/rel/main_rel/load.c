@@ -487,6 +487,13 @@ int load_find_free_slot(int index) {
 
     for (j = 0; j < 0x400; j++) {
         index++;
+#ifndef __MWERKS__
+        /* The console tests the slot before it wraps, so it can hand out load_slots[0x400]. There that is
+         * load_commands[0]; here it can be the loader's own busy flag, and the next read never ends. */
+        if (index >= 0x400) {
+            index = 0;
+        }
+#endif
         if (load_slots[index].flags == 0) {
             return index;
         }
@@ -662,6 +669,12 @@ int load_extend_archive(LoadSlot *archive, s32 locked, s32 named) {
             next = load_next_free_slot;
             for (k = 0; k < 0x400; k++) {
                 next++;
+#ifndef __MWERKS__
+                /* as in load_find_free_slot */
+                if (next >= 0x400) {
+                    next = 0;
+                }
+#endif
                 if (load_slots[next].flags == 0) {
                     break;
                 }
