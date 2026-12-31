@@ -17,13 +17,13 @@
 [<img src="https://decomp.dev/karamzov123/fzero-gx-decomp.svg?w=1024&h=320" width="1024" height="320" alt="Live progress treemap">][progress]
 <!-- If decomp.dev disappears: docs/progress.svg is a copy of this picture (2026-12-27). -->
 
-[Play it](#ports-built-on-this-source) · [Status](#status) · [Build it](#building) · [Write a port](#writing-a-port) · [Contribute](#contributing)
+[Play it](#built-on-this-source) · [Status](#status) · [Build it](#building) · [Write a port](#writing-a-port) · [Contribute](#contributing)
 
 A complete matching decompilation of **F-Zero GX** (2003) for the Nintendo GameCube.
 
 All 16 executables of the USA (`GFZE01`), European (`GFZP01`) and Japanese (`GFZJ01`) releases rebuild byte for byte from this source: 100% of the code and 100% of the data. Thank you to everyone who contributed.
 
-The source is portable: every C file compiles and every module links on a 64-bit PC, and **the game runs from it on Windows, Linux, Android, Switch and PS3** in the [ports built on it](#ports-built-on-this-source). This repository holds the game's source, not a port: to play, choose one of those.
+The source is portable: every C file compiles and every module links on a 64-bit PC, and **the game runs from it on Windows, Linux, Android, Switch and PS3** in the [ports built on it](#built-on-this-source). This repository holds the game's source, not a port: to play, choose one of those.
 
 New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game works and [docs/FILE_FORMATS.md](docs/FILE_FORMATS.md) for its files.
 
@@ -32,14 +32,15 @@ New here? Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the game wor
 
 ---
 
-## Ports built on this source
+## Built on this source
 
-| Port | Platform | State (December 2026) |
+| Project | Platform | State (December 2026) |
 |---|---|---|
 | [FZGX-Native](https://github.com/karamzov123/FZGX-Native) | Windows, Linux, Android | Prerelease, all three regions; Grand Prix, VS, Practice, Time Attack, the first Story chapter, F-Zero AX and the Garage; online VS Battle for up to four; [custom tracks and mods](https://github.com/karamzov123/FZGX-Mods) |
 | [piconet-native](https://github.com/piconet-live/piconet-native) | Windows, Linux | Released; online races with rollback |
 | [FZeroGX-nx](https://github.com/Thaolia/FZeroGX-nx) | Nintendo Switch | Released (v0.1.0), USA and European versions; Grand Prix, Practice and the garage run, races at 60 FPS |
 | [fzgx-ps3](https://github.com/TheMrIron2/fzgx-ps3) | PlayStation 3 | Runs, up to 1080p at 60 FPS; no release yet |
+| [GX Forge](https://github.com/karamzov123/GX-Forge) | Windows, Linux | Prerelease; a track editor, not a port: plan, build and race your own courses. Its knowledge of the game's formats draws on this decompilation |
 
 Each needs your own copy of the game. States are as the projects describe them. Yours is missing? Open a pull request.
 
