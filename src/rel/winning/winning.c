@@ -1665,7 +1665,7 @@ void winning_run_load_cars(void) {
     event_set_manager(winning_car_disp_event_manager);
     event_set("BurnerDisp", BurnerDisp, NULL, 21);
     effect_init();
-    winning_car_event_params = alloc_zeroed_from_heap(__OSCurrHeap, 0x14B8, "winning.c", 0xA66);
+    winning_car_event_params = alloc_zeroed_from_heap(__OSCurrHeap, sizeof(RaceState), "winning.c", 0xA66);
     *winning_car_event_params |= 0x20C040;
 
     racer = racers;
