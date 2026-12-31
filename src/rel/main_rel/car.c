@@ -932,7 +932,7 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
 
     if (!(record->flags & MACHINE_FROM_PARTS)) {
         archive_change_dir(car_str_vehicle_dir);
-        size = count * 0x30;
+        size = count * sizeof(*result);
         result = alloc_from_heap(__OSCurrHeap, size, car_str_file, 0x1d5);
         mem_util_set(result, 0, size);
         car_load_stock_emblem_models(*result, record->car, lod_mask);
@@ -947,7 +947,7 @@ CarEmblemModel (*car_load_emblem_models(void *machine_record, s16 lod_mask))[6] 
             parts[i] = part->id;
             part++;
         }
-        size = 3 * 0x30;
+        size = 3 * sizeof(*result);
         result = alloc_from_heap(__OSCurrHeap, size, car_str_file, 0x1e2);
         mem_util_set(result, 0, size);
         parts_load_car_emblems(result, parts, lod_mask);
