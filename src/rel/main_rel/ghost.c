@@ -1,3 +1,4 @@
+#include "must_match.h"
 #include "game/car_id.h"
 #include "game/race_mode.h"
 #include "game/load_command.h"
@@ -3092,9 +3093,9 @@ s32 ghost_eval_time_diff(s32 idx, s32 *out) {
         end_dist += laps[i + 1] * 0xFFFF;
         segment_length = ghost_frame_times[idx][i + 1] - segment_start;
         ratio = (f32)into_segment / segment_length;
-        ghost_dist = start_dist * (1.0f - ratio) + end_dist * ratio;
+        ghost_dist = CLAMPED_U32(start_dist * (1.0f - ratio) + end_dist * ratio);
     }
-    player_dist = 65535.0f * (ghost_player_lap_progress + ghost_player_lap);
+    player_dist = CLAMPED_U32(65535.0f * (ghost_player_lap_progress + ghost_player_lap)); /* negative before the line */
     if (player_dist > ghost_dist) {
         GhostFrame *keys = ghost_run_frames;
         u32 frame = ghost_run_frame_num;

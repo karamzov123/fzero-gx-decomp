@@ -16,4 +16,15 @@
 #define HOST_INIT(value) = value
 #endif
 
+/* A conversion to u32 of a value that can be negative or too large. The original's goes through __cvt_fp2unsigned, which gives 0 or
+ * 0xFFFFFFFF then; in C the result is undefined, and a PC keeps the low bits. */
+#ifdef __MWERKS__
+#define CLAMPED_U32(value) (value)
+#else
+static inline unsigned int clamped_u32(double value) {
+    return value >= 4294967296.0 ? 0xFFFFFFFF : value > 0.0 ? (unsigned int)value : 0;
+}
+#define CLAMPED_U32(value) clamped_u32(value)
+#endif
+
 #endif

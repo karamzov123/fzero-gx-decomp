@@ -271,6 +271,11 @@ extern void *ghost_file_buffer;
 extern f32 *ghost_frame_times[5], *ghost_xs[5], *ghost_ys[5], *ghost_zs[5];
 extern s32 ghost_frame_nums[5];
 extern u32 ghost_goal_times[5];
+extern s8 ghost_player_lap;
+extern u16 *ghost_lap_progress[5], ghost_playback_frames[5];
+extern f32 ghost_player_lap_progress;
+extern CarProgress *ghost_player_progress;
+s32 ghost_eval_time_diff(s32, s32 *);
 
 /* Stand-ins for what other files define: a race of six machines, the first two driven by players. */
 enum { PLAYERS = 2, RACERS = 6, FRAMES = 4000, STREAM = 0x8C000 };
@@ -440,6 +445,37 @@ static void ghosts(void) {
     }
 }
 /* The format keeps 15 bits of fraction and exponents from -15 to 15. */
+/* Before the line the player's lap is -1 and the distance negative. The console converts that to 0, so the gap is the one to the
+ * moment at which the ghost crosses the line. */
+static void ghost_gap(void) {
+    int n, i;
+    for (n = 0; n < file_count; n++) {
+        static CarProgress progress;
+        f32 *times, line = 0;
+        s8 *laps;
+        ghost_count = 1;
+        ghost_file_buffer = read_ghost(files[n]);
+        ghost_records[0] = calloc(1, 0x3EA8);
+        ghost_decode_file();
+        times = ghost_frame_times[0];
+        laps = (s8 *)ghost_laps[0];
+        for (i = 0; laps[i + 1] < 0; i++) {}
+        {
+            double from = ghost_lap_progress[0][i] + laps[i] * 65535.0, to = ghost_lap_progress[0][i + 1] + laps[i + 1] * 65535.0;
+            line = times[i] - from / (to - from) * (times[i + 1] - times[i]);
+        }
+        expect(laps[0] == -1 && line > 0, "%s: starts in lap %d, line at %f", files[n], laps[0], line);
+        ghost_player_progress = &progress;
+        ghost_player_lap = -1;
+        ghost_player_lap_progress = 0.98f;
+        for (i = 1; i < (int)line + 30; i++) {
+            s32 gap = 0;
+            ghost_playback_frames[0] = i;
+            ghost_eval_time_diff(0, &gap);
+            expect(fabs(gap - (i - line) * 1000 / 60) < 2, "%s, frame %d: gap %d ms, line at %f", files[n], i, gap, line);
+        }
+    }
+}
 static void ghost_floats(void) {
     int i;
     for (i = 0; i < 100000; i++) {
@@ -461,6 +497,7 @@ int main(int argc, char **argv) {
     run("saves: ghost positions round trip", ghost_floats);
     run_known("saves: ghost position of zero", ghost_zero, "fault of the original game, listed in docs/PLATFORM_BOUNDARY.md");
     run("saves: retail staff ghosts against their own goal times", ghosts);
+    run("saves: gap to a staff ghost before the start line", ghost_gap);
     return 0;
 }
 #endif

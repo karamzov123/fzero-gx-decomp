@@ -134,7 +134,8 @@ splitting `.sfd` files, the sound driver, memory card access, pad input. Those h
 
 These are in the retail code, so the matching source keeps them. The GameCube survives them; another machine may crash or hang.
 The source already handles some for a host build, and they are not in the table: locals that are read before they are set (`HOST_INIT` in
-`must_match.h`), `memcard_draw`'s read of a third card slot (`SLOT_OVERWRITES`), the seventh step of two window loops, and the address of a
+`must_match.h`), negative distances that the console converts to an unsigned 0 (`CLAMPED_U32`, same header),
+`memcard_draw`'s read of a third card slot (`SLOT_OVERWRITES`), the seventh step of two window loops, and the address of a
 local that `sample_lz_decode_impl` returns. Added on 2026-12-25, most of them after comparing the source with the fault classes that the Switch
 port documents: the size of the drawing-node buffer (`_prolog.c`), texels that the CPU writes (`sel_b.c`, `memcard.c`), setup files shorter
 than their copy (`archive_copy_file`), staff times for cup 0 (`ghost.c`), machine number 50 (`car_get_file_name`), 16 vertices copied from shorter

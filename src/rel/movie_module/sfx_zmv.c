@@ -305,7 +305,7 @@ static void sfxz_MakeZ32Tbl(SFXZObject *object, u32 near_z, u32 far_z, u32 *tabl
             if (z_table[i] == 0) {
                 z_table[i] = 1;
             }
-            table[i] = (u32)(base - range / (far_clip * z_table[i] / 2147483647.0));
+            table[i] = (u32)CLAMPED_U32(base - range / (far_clip * z_table[i] / 2147483647.0));
         }
     }
 }
