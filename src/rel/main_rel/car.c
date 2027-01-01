@@ -6298,6 +6298,21 @@ static char car_str_fmt_usage_line[24] = "%2d %7s %0x (%2.1f%)\n";
 static char car_str_dashes[24] = "----------------------\n";
 static char car_str_fmt_usage_total[20] = "Total %0x (%2.1f%)";
 
+#ifndef __MWERKS__
+/* The console's framebuffer has 528 lines, a host's may have only the lines of the picture. There a taller view (480 or 512 lines) lost
+ * its end, and the rest was stretched over the whole texture: the machines of the select grid stood too low. Such a view is drawn and
+ * copied with fewer lines; its projection and its texture stay the same. */
+static f32 render_view_line_scale(const RenderView *view) {
+    f32 lines = screen_get_efb_height();
+    f32 bottom = view->copy_top + view->copy_height;
+
+    return bottom > lines ? lines / bottom : 1.0f;
+}
+#define VIEW_LINES(view, lines) ((lines) * render_view_line_scale(view))
+#else
+#define VIEW_LINES(view, lines) (lines)
+#endif
+
 void render_view_draw_to_image(RenderView *view, RenderViewCallback callback, void *context) {
     render_view_draw_common(view, callback, context, 1);
 }
@@ -6324,9 +6339,9 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, GX_PERSPECTIVE);
-    GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
-    gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
-                (u32)view->scissor_width, (u32)view->scissor_height);
+    GXSetViewport(view->left, VIEW_LINES(view, view->top), view->width, VIEW_LINES(view, view->height), view->near_z, view->far_z);
+    gx_cache_set_scissor((u32)view->scissor_left, (u32)VIEW_LINES(view, view->scissor_top),
+                (u32)view->scissor_width, (u32)VIEW_LINES(view, view->scissor_height));
     mathutil_mtxA_from_identity();
     gx_cache_set_z_mode(view->z_compare, view->z_function, view->z_update);
     if (view->fill != 0)
@@ -6335,7 +6350,7 @@ s32 render_view_draw_common(RenderView *view, RenderViewCallback callback, void 
     if (view->draw_ordered != 0)
         DrawOrdSys();
     if (enable != 0) {
-        gx_cache_set_tex_copy_src(view->copy_left, view->copy_top, view->copy_width, view->copy_height);
+        gx_cache_set_tex_copy_src(view->copy_left, VIEW_LINES(view, view->copy_top), view->copy_width, VIEW_LINES(view, view->copy_height));
         gx_cache_set_tex_copy_dst(view->texture_width, view->texture_height, view->format, view->mipmap);
         GXCopyTex(view->image, view->clear);
         GXInvalidateTexAll();
@@ -6368,9 +6383,9 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     frustum_save();
     C_MTXPerspective(projection_mtx, view->fov_y, view->aspect, view->near_plane, view->far_plane);
     gx_cache_set_projection(projection_mtx, GX_PERSPECTIVE);
-    GXSetViewport(view->left, view->top, view->width, view->height, view->near_z, view->far_z);
-    gx_cache_set_scissor((u32)view->scissor_left, (u32)view->scissor_top,
-                (u32)view->scissor_width, (u32)view->scissor_height);
+    GXSetViewport(view->left, VIEW_LINES(view, view->top), view->width, VIEW_LINES(view, view->height), view->near_z, view->far_z);
+    gx_cache_set_scissor((u32)view->scissor_left, (u32)VIEW_LINES(view, view->scissor_top),
+                (u32)view->scissor_width, (u32)VIEW_LINES(view, view->scissor_height));
     mathutil_mtxA_from_identity();
     gx_cache_set_z_mode(view->z_compare, view->z_function, view->z_update);
     if (view->fill != 0) {
@@ -6380,7 +6395,7 @@ u32 render_view_draw_as_sprite(RenderView *view, const FontDrawPacket *packet, R
     if (view->draw_ordered != 0) {
         DrawOrdSys();
     }
-    gx_cache_set_tex_copy_src(view->copy_left, view->copy_top, view->copy_width, view->copy_height);
+    gx_cache_set_tex_copy_src(view->copy_left, VIEW_LINES(view, view->copy_top), view->copy_width, VIEW_LINES(view, view->copy_height));
     gx_cache_set_tex_copy_dst(view->texture_width, view->texture_height, view->format, view->mipmap);
     GXCopyTex(view->image, view->clear);
     GXInvalidateTexAll();

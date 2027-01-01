@@ -41,6 +41,7 @@ from them. A port has to handle these apart:
 | Where | What it does |
 |---|---|
 | `av_disp_call_display_list`, `GXCallDisplayList`, `GXSetArray`, `GXLoadTexObj`, `GXCopyDisp`, `GXCopyTex` | Send an address in the command, 32 bits or fewer: a 64-bit pointer does not survive. Models call lists stored in their files. |
+| `render_view_draw`, `GXCopyTex` | Menus draw views of 480 and 512 lines; the console's framebuffer has 528 lines, whatever the video mode. Host builds draw them within `efbHeight` lines (`VIEW_LINES`, `car.c`), so a framebuffer as tall as the picture is enough. |
 | `GXBeginDisplayList`, `GXEndDisplayList` | Redirect the FIFO with processor interface registers and read the list's size from them (`avdisp.c`, skinned models) |
 | `GXInit.c`, `GXFifo.c`, `GXMisc.c`, `GXPerf.c` | Read and write the command, pixel, memory and processor interface registers at 0xCC000000 to 0xCC003FFF |
 | `GXPeekARGB`, `GXPeekZ` (`enemy_ctrl_c.c`, `background_c.c`) | Read the frame buffer through the window at 0xC8000000 |
