@@ -2853,7 +2853,13 @@ s32 sel_car_map_view_callback(void *context) {
             colStep = 1.5411764f;
         }
     } else {
+#ifndef __MWERKS__
+        /* The original's 2.4 fits its view, which is 14/15 as wide. Without that factor (render_view_init), the columns need 15/14 of it
+         * to stay on their cells. */
+        colStep = 2.5714286f;
+#else
         colStep = 2.4f;
+#endif
         rowStep = 2.4941177f;
     }
     if (sel->flags & SELECT_NO_MODELS) {
