@@ -4,6 +4,7 @@
 #include "hostrun.c"
 #include "game/scene_work.h"
 #include "mathutil_data.h"
+void OSYieldThread(void) {}    /* som.c lets the music decoder run while it unpacks */
 
 typedef struct File { const char *name; u8 *data; long size; } File;
 static File files[1500];

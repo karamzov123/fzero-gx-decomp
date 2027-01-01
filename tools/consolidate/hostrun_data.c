@@ -466,6 +466,7 @@ int main(int argc, char **argv) {
 #endif
 
 #ifdef HOSTRUN_LOAD
+void OSYieldThread(void) {}    /* som.c lets the music decoder run while it unpacks */
 #include "game/load_handle.h"
 
 void load_init(void), load_update(void), load_free_all_slots(void);

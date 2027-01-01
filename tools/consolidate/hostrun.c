@@ -766,6 +766,7 @@ int main(void) {
 
 #ifdef HOSTRUN_LZ
 #include <sys/mman.h>
+void OSYieldThread(void) {}    /* som.c lets the music decoder run while it unpacks */
 u32 som_decode_mem(void *src, void *dst), sample_lz_decode(void *src, void *dst);
 
 static unsigned char *packed, *reference, *out;

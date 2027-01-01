@@ -97,6 +97,7 @@ void *OSAllocFromHeap(int heap, u32 size) { void *p; return posix_memalign(&p, 3
 void *alloc_from_heap(int heap, s32 size, const char *file, int line) { return OSAllocFromHeap(heap, size); }
 void alloc_free_to_heap(int heap, void *p, const char *file, int line) { free(p); }
 void *OSGetArenaHi(void) { return (void *)(uintptr_t)-1; }        /* mdlload.c then does not walk the archive for its counter */
+void OSYieldThread(void) {}    /* som.c lets the music decoder run while it unpacks */
 void OSReport(const char *format, ...) { if (strstr(format, "invalid texture")) printf("invalid texture\n"); }
 void OSPanic(const char *file, int line, const char *format, ...) { printf("panic %s:%d %s\n", file, line, format); fflush(stdout); _exit(1); }
 void DCInvalidateRange(void *p, u32 size) {}
