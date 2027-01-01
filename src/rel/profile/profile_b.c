@@ -469,7 +469,13 @@ void profile_draw_pilot_bio_panel(s16 car) {
     profile_scissor_rect.width = 520;
     profile_scissor_rect.y = 142.0f * t;
     profile_scissor_rect.x = 0;
+#ifndef __MWERKS__
+    /* The original's 206 lines are 10 lines of text and two thirds of a line more: a picture sharper than the console's shows the top of
+     * the next text there. */
+    profile_scissor_rect.height = VERSION_SELECT(205, 205, 198);
+#else
     profile_scissor_rect.height = VERSION_SELECT(206, 206, 198);
+#endif
     if ((profile_state.anim_flags & PROFILE_ANIM_ACTIVE) && (profile_state.anim_flags & PROFILE_ANIM_BIO_SCROLL)) {
         progress = CLAMP_LOW_FIRST((f32)profile_state.anim_timer / profile_state.anim_duration, 0.0f, 1.0f);
         if (profile_state.anim_duration > 0) {
